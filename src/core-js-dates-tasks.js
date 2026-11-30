@@ -104,10 +104,11 @@ function getCountDaysInMonth(month, year) {
  * '2024-02-01T00:00:00.000Z', '2024-02-02T00:00:00.000Z'  => 2
  * '2024-02-01T00:00:00.000Z', '2024-02-12T00:00:00.000Z'  => 12
  */
-function getCountDaysOnPeriod(/* dateStart, dateEnd */) {
-  throw new Error('Not implemented');
+function getCountDaysOnPeriod(dateStart, dateEnd) {
+  const msPerDay = 1000 * 60 * 60 * 24;
+  const diffMs = Date.parse(dateEnd) - Date.parse(dateStart);
+  return Math.round(diffMs / msPerDay) + 1;
 }
-
 /**
  * Returns true if a given date is within a specified range, including both the start and end dates.
  *
